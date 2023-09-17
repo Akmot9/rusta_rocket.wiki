@@ -38,3 +38,17 @@ impl Fairing for CORS {
     }
 }
 ```
+## Attacher le fairing
+Après avoir défini le fairing, assurez-vous de l'attacher à votre instance Rocket dans la méthode `rocket()`.
+```rust 
+#[launch]
+fn rocket() -> _ {
+    rocket::build()
+        .attach(CORS)
+        .mount("/", routes![/* vos routes ici */])
+}
+```
+Maintenant, chaque réponse de votre application inclura les en-têtes CORS appropriés, permettant l'accès à partir de n'importe quel domaine.
+Pour plus d'informations sur les CORS et comment les configurer de manière plus fine, consultez la [documentation CORS MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
+
+Revenez au [Sommaire](https://chat.openai.com/c/Home) pour explorer d'autres aspects du projet.
