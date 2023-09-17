@@ -16,10 +16,12 @@ fn stat() -> Status {
     Status::Ok
 }
 ```
+
 Run the server: in your terminal, navigate to your projerct directory and run: 
 ```bash
 cargo run
-``
+```
+
 Test the Route: Open a web browser and go to http://localhost:8000/stat/ok or use a tool like curl in the terminal:
 ```bash
 curl -I http://localhost:8000/stat/ok
